@@ -2,7 +2,7 @@
 
 A fictional Web3 token waitlist landing page, built as a portfolio demo.
 
-**Live demo:** (added after Vercel deploy)
+**Live demo:** https://bytez-waitlist.vercel.app
 
 ## About
 BYTEZ is a fictional product concept — not a real token or financial offering.
