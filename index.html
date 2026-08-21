@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BYTEZ — Enter the Network</title>
+<meta name="description" content="BYTEZ — a fictional token waitlist portfolio demo by TENOCO.">
+<style>
+:root {
+  --bg: #030504;
+  --panel: #080b09;
+  --panel-2: #0c110e;
+  --text: #f4fff7;
+  --muted: #829187;
+  --green: #36ff8a;
+  --green-2: #12c96b;
+  --line: rgba(54,255,138,.14);
+  --white-line: rgba(255,255,255,.08);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow-x: hidden;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .18;
+  background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black, transparent 75%);
+}
+body::after {
+  content: "01001010 00110110 10100101 01101001 00101110 11001010 01100010 10110001";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  color: var(--green);
+  opacity: .025;
+  font: 11px/2 monospace;
+  word-spacing: 20px;
+  white-space: normal;
+  overflow: hidden;
+}
+a { color: inherit; text-decoration: none; }
+.container { width: min(1160px, calc(100% - 40px)); margin: auto; }
+
+nav {
+  height: 82px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 5;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-weight: 900;
+  letter-spacing: -.06em;
+  font-size: 19px;
+}
+.logo {
+  width: 35px; height: 35px;
+  display: grid; place-items: center;
+  border: 1px solid rgba(54,255,138,.45);
+  color: var(--green);
+  background: rgba(54,255,138,.06);
+  box-shadow: 0 0 28px rgba(54,255,138,.10);
+  font: 800 16px monospace;
+}
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+.nav-right a { color: #91a096; font-size: 13px; }
+.nav-cta {
+  border: 1px solid var(--line);
+  padding: 10px 14px;
+  border-radius: 9px;
+  color: var(--green) !important;
+  background: rgba(54,255,138,.035);
+}
+
+.hero {
+  min-height: 760px;
+  display: grid;
+  align-items: center;
+  position: relative;
+  padding: 75px 0 110px;
+}
+.scanline {
+  position: absolute;
+  left: 50%;
+  top: 4%;
+  width: 1px;
+  height: 92%;
+  background: linear-gradient(transparent, rgba(54,255,138,.25), transparent);
+  box-shadow: 0 0 35px rgba(54,255,138,.2);
+  animation: scan 5s ease-in-out infinite;
+}
+@keyframes scan {
+  0%,100% { transform: translateX(-280px); opacity: .1; }
+  50% { transform: translateX(280px); opacity: .65; }
+}
+.hero-content { text-align: center; position: relative; z-index: 2; }
+.terminal-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--green);
+  font: 12px monospace;
+  letter-spacing: .1em;
+  border: 1px solid var(--line);
+  background: rgba(54,255,138,.035);
+  padding: 9px 13px;
+  border-radius: 999px;
+  animation: pulse 2.8s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% { box-shadow: 0 0 28px rgba(54,255,138,.10); }
+}
+.cursor {
+  width: 6px; height: 12px;
+  background: var(--green);
+  display: inline-block;
+  animation: blink .8s steps(2) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+h1 {
+  font-size: clamp(66px, 12vw, 150px);
+  line-height: .82;
+  letter-spacing: -.09em;
+  margin: 28px auto 26px;
+  max-width: 1000px;
+}
+.glitch {
+  position: relative;
+  display: inline-block;
+  color: white;
+  text-shadow: 0 0 30px rgba(54,255,138,.16);
+}
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.glitch::before {
+  color: var(--green);
+  clip-path: inset(0 0 55% 0);
+  animation: glitchA 4s infinite;
+}
+.glitch::after {
+  color: #fff;
+  clip-path: inset(65% 0 0 0);
+  animation: glitchB 3.5s infinite;
+}
+@keyframes glitchA {
+  0%,92%,100% { transform: translate(0); }
+  94% { transform: translate(-4px, 1px); }
+  96% { transform: translate(3px, -1px); }
+}
+@keyframes glitchB {
+  0%,88%,100% { transform: translate(0); }
+  90% { transform: translate(4px, 1px); }
+  92% { transform: translate(-3px, 0); }
+}
+.hero-copy {
+  max-width: 610px;
+  margin: 0 auto 34px;
+  color: var(--muted);
+  line-height: 1.75;
+  font-size: 17px;
+}
+.highlight { color: var(--green); }
+
+.waitlist {
+  width: min(600px, 100%);
+  margin: auto;
+  padding: 6px;
+  display: flex;
+  gap: 6px;
+  border: 1px solid rgba(54,255,138,.25);
+  background: rgba(4,8,5,.8);
+  box-shadow: 0 0 55px rgba(54,255,138,.06);
+  border-radius: 13px;
+  backdrop-filter: blur(14px);
+}
+input {
+  flex: 1; min-width: 0;
+  background: transparent;
+  color: white;
+  border: 0; outline: 0;
+  padding: 15px;
+  font: 14px monospace;
+}
+input::placeholder { color: #536058; }
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 0 23px;
+  background: var(--green);
+  color: #031007;
+  font-weight: 850;
+  cursor: pointer;
+  transition: .2s;
+}
+button:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(54,255,138,.2); }
+.form-message { min-height: 20px; margin-top: 12px; color: var(--green); font: 12px monospace; }
+
+.metrics {
+  display: flex;
+  justify-content: center;
+  gap: 65px;
+  margin-top: 52px;
+}
+.metric { text-align: left; }
+.metric strong {
+  display: block;
+  color: white;
+  font: 700 23px monospace;
+  margin-bottom: 5px;
+}
+.metric span { color: #617067; font-size: 11px; text-transform: uppercase; letter-spacing: .13em; }
+
+section { padding: 105px 0; border-top: 1px solid rgba(255,255,255,.06); }
+.eyebrow {
+  color: var(--green);
+  font: 11px monospace;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+h2 {
+  font-size: clamp(38px, 6vw, 65px);
+  line-height: .95;
+  letter-spacing: -.065em;
+  margin: 14px 0 18px;
+}
+.section-copy { color: var(--muted); line-height: 1.75; max-width: 590px; }
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+  margin-top: 48px;
+}
+.card {
+  min-height: 265px;
+  padding: 27px;
+  border: 1px solid var(--white-line);
+  border-radius: 17px;
+  background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
+  position: relative;
+  overflow: hidden;
+  transition: .3s;
+}
+.card:hover {
+  border-color: rgba(54,255,138,.35);
+  transform: translateY(-5px);
+  box-shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+.card::after {
+  content: "010101";
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  color: var(--green);
+  opacity: .08;
+  font: 30px monospace;
+}
+.card-number { color: var(--green); font: 12px monospace; }
+.card h3 { margin: 35px 0 10px; font-size: 20px; }
+.card p { color: var(--muted); font-size: 14px; line-height: 1.65; }
+
+.token-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+.token-orb {
+  width: min(400px, 80vw);
+  aspect-ratio: 1;
+  margin: auto;
+  border: 1px solid rgba(54,255,138,.22);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  box-shadow: inset 0 0 80px rgba(54,255,138,.05), 0 0 80px rgba(54,255,138,.05);
+}
+.token-orb::before, .token-orb::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(54,255,138,.16);
+  border-radius: 50%;
+}
+.token-orb::before { inset: 12%; animation: spin 12s linear infinite; border-left-color: var(--green); }
+.token-orb::after { inset: 25%; animation: spin 7s linear reverse infinite; border-right-color: var(--green); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.token-core {
+  width: 115px; height: 115px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1px solid var(--green);
+  color: var(--green);
+  background: #050806;
+  box-shadow: 0 0 50px rgba(54,255,138,.17);
+  font: 800 29px monospace;
+}
+.binary {
+  position: absolute;
+  color: var(--green);
+  opacity: .35;
+  font: 10px monospace;
+}
+.b1 { top: 12%; left: 13%; }
+.b2 { right: 10%; top: 32%; }
+.b3 { bottom: 17%; left: 18%; }
+.b4 { bottom: 12%; right: 18%; }
+
+.roadmap {
+  display: grid;
+  gap: 0;
+  margin-top: 45px;
+}
+.phase {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 30px;
+  padding: 28px 0;
+  border-top: 1px solid var(--white-line);
+}
+.phase-no { color: var(--green); font: 13px monospace; }
+.phase h3 { margin: 0 0 7px; }
+.phase p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+.final {
+  text-align: center;
+  padding: 130px 20px;
+  position: relative;
+  overflow: hidden;
+}
+.final::before {
+  content: "";
+  position: absolute;
+  width: 600px; height: 300px;
+  left: 50%; top: 50%;
+  transform: translate(-50%,-50%);
+  background: radial-gradient(ellipse, rgba(54,255,138,.09), transparent 65%);
+  pointer-events: none;
+}
+.final h2, .final p, .final button { position: relative; }
+.final p { color: var(--muted); margin: 0 auto 30px; }
+
+footer {
+  padding: 28px 0;
+  border-top: 1px solid var(--white-line);
+  color: #536058;
+  font: 11px monospace;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.reveal { opacity: 0; transform: translateY(22px); transition: .8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 760px) {
+  .container { width: min(100% - 28px, 1160px); }
+  .nav-right a:not(.nav-cta) { display: none; }
+  .hero { min-height: auto; padding: 80px 0 100px; }
+  .waitlist { flex-direction: column; }
+  button { min-height: 50px; }
+  .metrics { gap: 22px; flex-wrap: wrap; }
+  .metric { text-align: center; }
+  .features, .token-section { grid-template-columns: 1fr; }
+  .token-section { gap: 55px; }
+  footer { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<header class="container">
+  <nav>
+    <a class="brand" href="#"><span class="logo">&gt;_</span><span>BYTEZ</span></a>
+    <div class="nav-right">
+      <a href="#network">Network</a>
+      <a href="#roadmap">Roadmap</a>
+      <a class="nav-cta" href="#waitlist">Join Waitlist</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="waitlist" style="border-top:0;">
+    <div class="scanline"></div>
+    <div class="container hero-content">
+      <div class="terminal-label"><span class="cursor"></span> SYSTEM STATUS: WAITLIST OPEN</div>
+      <h1><span class="glitch" data-text="BYTEZ">BYTEZ</span><br><span class="highlight">IS COMING.</span></h1>
+      <p class="hero-copy">
+        The next generation of digital value is being compiled.
+        Get early access to <span class="highlight">$BYTEZ</span> and secure your place in the network from the first byte.
+      </p>
+
+      <form class="waitlist" id="form">
+        <input id="email" type="email" placeholder="you@domain.com" required>
+        <button type="submit">ENTER NETWORK</button>
+      </form>
+      <div class="form-message" id="message"></div>
+
+      <div class="metrics">
+        <div class="metric"><strong id="count">08,421</strong><span>On waitlist</span></div>
+        <div class="metric"><strong>01.00</strong><span>Protocol version</span></div>
+        <div class="metric"><strong>24/7</strong><span>Network status</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="network">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">/ 01 — The Network</span>
+        <h2>More than a token.<br>A digital identity.</h2>
+        <p class="section-copy">BYTEZ is a fictional Web3 product concept created as a portfolio demonstration. The interface is designed around a dark, terminal-inspired identity with high-contrast green signals and binary data.</p>
+      </div>
+
+      <div class="features">
+        <article class="card reveal">
+          <span class="card-number">0x01</span>
+          <h3>Fast by default</h3>
+          <p>A high-performance network built around fast interactions, efficient infrastructure and a frictionless user experience.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-number">0x02</span>
+          <h3>Built for builders</h3>
+          <p>Tools and infrastructure designed to make the next generation of digital products easier to build and connect.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-number">0x03</span>
+          <h3>Community powered</h3>
+          <p>The network starts with the people who believe in its vision before it reaches the mainstream.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container token-section">
+      <div class="token-orb reveal">
+        <span class="binary b1">01010101</span>
+        <span class="binary b2">10100110</span>
+        <span class="binary b3">00110101</span>
+        <span class="binary b4">11001010</span>
+        <div class="token-core">BZ</div>
+      </div>
+
+      <div class="reveal">
+        <span class="eyebrow">/ 02 — The Asset</span>
+        <h2>One token.<br>Infinite possibilities.</h2>
+        <p class="section-copy">The $BYTEZ token sits at the center of the ecosystem, connecting the community, products and future applications built on the network.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">/ 03 — Roadmap</span>
+        <h2>From first byte<br>to full network.</h2>
+      </div>
+
+      <div class="roadmap">
+        <div class="phase reveal"><span class="phase-no">PHASE_01</span><div><h3>Genesis</h3><p>Launch the community, establish the BYTEZ identity and open the early-access waitlist.</p></div></div>
+        <div class="phase reveal"><span class="phase-no">PHASE_02</span><div><h3>Protocol</h3><p>Develop the core network, infrastructure and tools for builders.</p></div></div>
+        <div class="phase reveal"><span class="phase-no">PHASE_03</span><div><h3>Expansion</h3><p>Launch ecosystem applications and expand access to the wider community.</p></div></div>
+        <div class="phase reveal"><span class="phase-no">PHASE_04</span><div><h3>Network</h3><p>Expand the BYTEZ ecosystem with a connected network of products, builders and users.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="container">
+      <span class="eyebrow">/ SYSTEM_READY</span>
+      <h2>Don't arrive late.</h2>
+      <p>Secure your place before the network goes public.</p>
+      <a href="#waitlist"><button>JOIN THE WAITLIST</button></a>
+    </div>
+  </section>
+</main>
+
+<footer class="container">
+  <div>
+    <span>BYTEZ // OFFICIAL NETWORK</span><br>
+    <span>FICTIONAL PROJECT — NOT A REAL TOKEN OR FINANCIAL OFFERING</span>
+  </div>
+  <div style="text-align:right;">
+    <span>WANT A WEB APP LIKE THIS?</span><br>
+    <span>CONTACT <a href="https://x.com/tenocoofficial" target="_blank" rel="noopener" style="color:#36ff8a;">TENOCO ON X</a>
+    OR <a href="https://t.me/TENOCO" target="_blank" rel="noopener" style="color:#36ff8a;">TELEGRAM</a></span>
+  </div>
+</footer>
+
+<script>
+const form = document.getElementById("form");
+const email = document.getElementById("email");
+const message = document.getElementById("message");
+const count = document.getElementById("count");
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  if (!email.value.trim()) return;
+  message.textContent = "> ACCESS GRANTED — YOU'RE ON THE BYTEZ WAITLIST.";
+  form.reset();
+
+  let n = parseInt(count.textContent.replace(",", ""), 10);
+  n++;
+  count.textContent = n.toLocaleString("en-US").padStart(6, "0");
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add("visible");
+  });
+}, { threshold: .12 });
+
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
